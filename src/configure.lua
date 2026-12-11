@@ -1,9 +1,10 @@
 #!/usr/bin/env lua
 -- ========================{HEADER}========================|
--- AUTHOR: wellyton 'welly' <welly.tohn@gmail.com> 
--- DESCRIPTION: configurator, but in lua
--- PROGNAME: configure.lua 
--- LICENSE: MIT
+-- Author: wellyton 'welly' <welly.tohn@gmail.com>
+-- Description: configurator, but in lua
+-- Program: configure.lua
+-- License: MIT
+-- Version: 0.0.1
 -- ========================{ END }========================|
 
 -- import tlib
@@ -19,7 +20,6 @@ else
   print(ui.color(ui.red, err))
 end
 
-local installfile
 local cache = "/var/cache/tortoise"
 local log = "/var/log/tortoise"
 local progressfile = "/var/cache/tortoise/progress"
@@ -50,16 +50,12 @@ local function dotfiles()
   TODO()
 end
 
--- code stolen from lua-dialog/examples.lua
-
 -- I can rename inputbox to input too and everything will work fine too
 local function input(msg)
   io.write(msg)
   result = io.read()
   return result
 end
-
--- install information
 
 function get(msg, key)
   if key ~= nil then
@@ -79,6 +75,7 @@ function write_config_file()
 end
 
 function main()
+  print(ui.color(ui.green, mascot))
   print(ui.color(ui.blue, "lets start configuration"))
   config.efi        =   get("efi: ", config.efi)
   config.swap       =   get("swap: ", config.swap)
@@ -93,7 +90,6 @@ function main()
 
   -- TODO: need to ensure that the information will be written in order
   write_config_file()
-
   -- TODO: Make this don't ask for information already in configuration file, like sh version
 end
 
@@ -105,7 +101,7 @@ if #arg == 0 then
       print("\nCaught Ctrl+C! Cleaning up...")
       write_config_file()
     else
-      error(err)
+      --error(err)
     end
   end
 
